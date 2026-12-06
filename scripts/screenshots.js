@@ -65,10 +65,24 @@ await traitors.waitForTimeout(1500);
 await traitors.screenshot({ path: `${OUT}/traitors.png` });
 await traitors.close();
 
+// The rules panel open over the game.
+async function showRules(page, file) {
+  await page.click('#rules-open');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}/${file}` });
+}
+
+const rulesDesktop = await open({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+await showRules(rulesDesktop, 'rules.png');
+await rulesDesktop.close();
+
 const phone = await open({ ...devices['iPhone 13'], hasTouch: false, isMobile: false });
 await setUpAiming(phone);
 await aimWith(phone, 80);
 await phone.screenshot({ path: `${OUT}/mobile.png` });
+
+const rulesPhone = await open({ ...devices['iPhone 13'], hasTouch: false, isMobile: false });
+await showRules(rulesPhone, 'rules-mobile.png');
 
 await browser.close();
 await new Promise((resolve) => server.httpServer.close(resolve));

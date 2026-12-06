@@ -239,3 +239,73 @@ button.secondary:hover {
     display: none;
   }
 }
+
+/* Only the body scrolls, so the title and close button stay put above the text. */
+.rules {
+  width: min(36em, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border-radius: 1em;
+  color: var(--text);
+  background: rgb(40 25 14);
+  border: 1px solid rgb(241 220 180 / 0.3);
+  box-shadow: 0 1em 3em rgb(0 0 0 / 0.5);
+  font-size: clamp(14px, 2.2vmin, 17px);
+  line-height: 1.45;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.rules[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.rules::backdrop {
+  background: rgb(20 12 6 / 0.55);
+}
+
+.rules-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.9em 1em 0.6em 1.6em;
+  border-bottom: 1px solid rgb(241 220 180 / 0.15);
+}
+
+.rules-header h2 {
+  margin: 0;
+  font-size: 1.35em;
+}
+
+.rules-header button {
+  padding: 0.2em 0.6em;
+}
+
+.rules-body {
+  min-height: 0;
+  padding: 0.2em 1.6em 1.4em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rules h3 {
+  margin: 1.1em 0 0.3em;
+  font-size: 1.05em;
+  color: var(--light-piece);
+}
+
+.rules p,
+.rules ul {
+  margin: 0 0 0.6em;
+}
+
+.rules ul {
+  padding-left: 1.3em;
+}
+
+.rules-close {
+  margin-top: 1em;
+  text-align: center;
+}

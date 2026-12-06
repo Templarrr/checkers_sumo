@@ -75,6 +75,7 @@ Not included (yet): regional variants like "scissors" or stacking a second check
   watch. Changing either box starts a new game, and the choice is remembered next time. The
   camera stays behind the side a person plays; with two people or two bots it follows whoever
   shoots.
+- **Rules** at the bottom opens a summary of these rules over the game.
 - The line under the title shows the round and how many checkers each side has left on which
   row.
 

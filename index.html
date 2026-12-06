@@ -43,6 +43,9 @@
         >
           <input id="traitor-check" type="checkbox" checked />Traitor check
         </label>
+        <button id="rules-open" type="button" class="secondary" aria-haspopup="dialog">
+          Rules
+        </button>
         <button id="new-game" type="button" class="secondary">New game</button>
         <button id="sound-toggle" type="button" class="secondary"></button>
       </div>
@@ -54,6 +57,90 @@
         <button id="round-next" type="button"></button>
       </div>
     </div>
+    <dialog id="rules" class="rules" aria-labelledby="rules-title">
+      <header class="rules-header">
+        <h2 id="rules-title">How to play Checkers Sumo</h2>
+        <form method="dialog">
+          <button type="submit" class="secondary" aria-label="Close rules">✕</button>
+        </form>
+      </header>
+      <div class="rules-body">
+        <h3>Goal</h3>
+        <p>
+          Knock all of the other side's checkers off the board while keeping yours on it. Each round
+          you win moves your line one row forward; push all the way across the board to win the
+          game.
+        </p>
+
+        <h3>Taking a turn</h3>
+        <p>
+          Both sides start with 8 checkers on their own back row. On your turn, flick one of your
+          checkers: press it, pull back like a slingshot and let go. The further you pull, the
+          harder the shot. Let go close to the checker, or press Escape, to cancel.
+        </p>
+        <p>
+          No flick goes exactly where you aim: it veers by up to 5° either way on the softest shot
+          and up to 15° on the hardest. The shaded sector shows every direction it may take.
+        </p>
+        <p>
+          The wooden frame around the squares is part of the board. A checker is out only once its
+          centre goes past the frame's outer edge.
+        </p>
+        <p>
+          If your shot costs the other side at least one checker and you lose none of yours, you
+          shoot again. Otherwise the turn passes to the other side.
+        </p>
+
+        <h3>Who plays first</h3>
+        <p>
+          Light opens the first round of every game. After that, whoever lost a round opens the next
+          one, so a winner can't sweep round after round unanswered.
+        </p>
+
+        <h3>Traitor check</h3>
+        <p>
+          An optional rule, on by default: untick <strong>Traitor check</strong> under the board to
+          play without it (changing it starts a new game).
+        </p>
+        <p>
+          Shots keep checkers flat, but one can end up hanging over the edge without falling off.
+          After the shot, each such checker is flicked into the air, spins 2 to 10 half-flips and
+          comes down nearby:
+        </p>
+        <ul>
+          <li>past the edge: it is out;</li>
+          <li>hanging over the edge again: it is flicked again;</li>
+          <li>on the board, the same way up: nothing changes;</li>
+          <li>
+            on the board, flipped over: it becomes a <strong>traitor</strong> and plays for the
+            other side. Its underside shows the other side's wood as a heart. A traitor flipped back
+            goes home to its own side.
+          </li>
+        </ul>
+        <p>
+          Any checker it lands on is crushed and leaves the board. Checkers lost or turned in the
+          check count towards the extra shot: you keep the turn only if the other side lost or
+          turned at least one checker and you lost or turned none.
+        </p>
+
+        <h3>How the game ends</h3>
+        <p>
+          A round ends when one side has no checkers left. The winner lines up one row further
+          forward for the next round. Once that would run into the loser's line, the loser is pushed
+          back a row instead. A side that has to be pushed back from its own back row has lost the
+          game.
+        </p>
+        <p>
+          If both sides lose their last checker in the same shot, nobody wins the round: it is
+          replayed from the same rows, and the side that didn't take that shot starts.
+        </p>
+        <p>The bar at the top shows the round, and each side's checkers and row.</p>
+
+        <form method="dialog" class="rules-close">
+          <button type="submit">Got it</button>
+        </form>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
