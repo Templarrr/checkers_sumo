@@ -210,6 +210,12 @@ function startRound(next) {
 $('round-next').addEventListener('click', () => {
   startRound(state.matchWinner ? freshMatch() : nextRound(state));
 });
+const rules = $('rules');
+$('rules-open').addEventListener('click', () => rules.showModal());
+// A tap on the dimmed backdrop outside the panel closes it, as on most phone sheets.
+rules.addEventListener('click', (event) => {
+  if (event.target === rules) rules.close();
+});
 $('new-game').addEventListener('click', () => startRound(freshMatch()));
 traitorBox.addEventListener('change', () => {
   try {
